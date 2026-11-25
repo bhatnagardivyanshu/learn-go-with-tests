@@ -1,0 +1,2 @@
+Go has an offline doc -> `go doc 'fn name'` 
+Since methods on structs use * like `func (r *Rectangle) Area()...`, go internally replaces the `rectangle.Area()` call to `&rectangle.Area()` but when calling Area on it via a function like checkArea, we need to explicitly pass the `&rectangle` for it to be able to call `.Area()`
