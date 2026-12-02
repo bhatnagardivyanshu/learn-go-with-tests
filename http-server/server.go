@@ -42,7 +42,8 @@ func (p PlayerServer) showScore(w http.ResponseWriter, r *http.Request) {
 }
 
 func (p *PlayerServer) processWin(w http.ResponseWriter, r *http.Request) {
-	p.Store.RecordWin("Temp")
+	player := strings.TrimPrefix(r.URL.Path, "/players/")
+	p.Store.RecordWin(player)
 	w.WriteHeader(http.StatusAccepted)
 }
 
