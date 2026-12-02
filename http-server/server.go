@@ -14,6 +14,7 @@ import (
 
 type PlayerStore interface {
 	GetPlayerScore(name string) int
+	RecordWin(name string)
 }
 
 type PlayerServer struct {
@@ -41,6 +42,7 @@ func (p PlayerServer) showScore(w http.ResponseWriter, r *http.Request) {
 }
 
 func (p *PlayerServer) processWin(w http.ResponseWriter, r *http.Request) {
+	p.Store.RecordWin("Temp")
 	w.WriteHeader(http.StatusAccepted)
 }
 

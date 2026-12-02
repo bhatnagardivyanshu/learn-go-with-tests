@@ -8,21 +8,27 @@ import (
 )
 
 type StubPlayerStore struct {
-	scores map[string]int
+	scores   map[string]int
+	winCalls []string
 }
 
 func (s *StubPlayerStore) GetPlayerScore(name string) int {
 	return s.scores[name]
 }
 
+func (s *StubPlayerStore) RecordWin(name string) {
+	s.winCalls = append(s.winCalls, name)
+}
+
 // server_test.go
 func TestGETPlayers(t *testing.T) {
 
 	store := StubPlayerStore{
-		map[string]int{
+		scores: map[string]int{
 			"Pepper": 20,
 			"Floyd":  10,
 		},
+		winCalls: nil,
 	}
 	server := &PlayerServer{&store}
 
@@ -82,6 +88,7 @@ func assertResponseBody(t testing.TB, got, want string) {
 func TestStoreWins(t *testing.T) {
 	store := StubPlayerStore{
 		map[string]int{},
+		nil,
 	}
 
 	server := &PlayerServer{&store}
