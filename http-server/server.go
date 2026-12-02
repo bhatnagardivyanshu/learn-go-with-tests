@@ -17,12 +17,12 @@ type PlayerStore interface {
 }
 
 type PlayerServer struct {
-	store PlayerStore
+	Store PlayerStore
 }
 
 func (s PlayerServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	player := strings.TrimPrefix(r.URL.Path, "/players/")
-	fmt.Fprint(w, s.store.GetPlayerScore(player))
+	fmt.Fprint(w, s.Store.GetPlayerScore(player))
 }
 
 func GetPlayerScore(name string) string {
