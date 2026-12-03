@@ -1,7 +1,6 @@
 package main
 
 import (
-	httpserver "learn-go-with-tests/http-server"
 	"log"
 	"net/http"
 )
@@ -20,6 +19,6 @@ func main() {
 	// set handler function for incoming requests
 	// handler := http.HandlerFunc(httpserver.PlayerServer)
 	// start the http server
-	server := &httpserver.PlayerServer{&InMemoryPlayerStore{}}
+	server := PlayerServer{&InMemoryPlayerStore{}}
 	log.Fatal(http.ListenAndServe(":5001", server))
 }
